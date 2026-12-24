@@ -37,9 +37,11 @@ function errorHandler(err, req, res, _next) {
 
   const statusCode = err.statusCode || 500;
   const message =
-    statusCode >= 500 ? "Something went wrong on the server." : err.message;
+    statusCode >= 500 && statusCode !== 503
+      ? "Something went wrong on the server."
+      : err.message;
 
-  if (statusCode >= 500) {
+  if (statusCode >= 500 && statusCode !== 503) {
     console.error("[Server Error]", err);
   }
 

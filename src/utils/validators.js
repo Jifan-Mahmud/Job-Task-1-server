@@ -112,6 +112,38 @@ const dateParamSchema = z
   .string()
   .regex(DATE_REGEX, "Date must be in YYYY-MM-DD format");
 
+const createBookingSchema = z.object({
+  turfId: z.string().trim().min(1, "Turf ID is required"),
+  date: z.string().regex(DATE_REGEX, "Date must be in YYYY-MM-DD format"),
+  timeSlot: z.string().regex(SLOT_REGEX, "Slot must use HH:MM-HH:MM format"),
+  teamName: z
+    .string()
+    .trim()
+    .min(2, "Team or booking name must be at least 2 characters")
+    .max(80, "Team name must be under 80 characters"),
+  notes: z.string().trim().max(300, "Notes must be under 300 characters").optional().default(""),
+});
+
+const updateBookingSchema = z.object({
+  teamName: z
+    .string()
+    .trim()
+    .min(2, "Team name must be at least 2 characters")
+    .max(80, "Team name must be under 80 characters")
+    .optional(),
+  notes: z.string().trim().max(300, "Notes must be under 300 characters").optional(),
+  date: z.string().regex(DATE_REGEX, "Date must be in YYYY-MM-DD format").optional(),
+  timeSlot: z.string().regex(SLOT_REGEX, "Slot must use HH:MM-HH:MM format").optional(),
+});
+
+const bookingStatusSchema = z.object({
+  status: z.enum(["approved", "completed", "cancelled"]),
+});
+
+const createCheckoutSchema = z.object({
+  bookingId: z.string().trim().min(1, "Booking ID is required"),
+});
+
 function parseOrThrow(schema, payload) {
   const result = schema.safeParse(payload);
   if (!result.success) {
@@ -135,5 +167,9 @@ module.exports = {
   createTurfSchema,
   updateTurfSchema,
   dateParamSchema,
+  createBookingSchema,
+  updateBookingSchema,
+  bookingStatusSchema,
+  createCheckoutSchema,
   parseOrThrow,
 };

@@ -4,6 +4,8 @@ const cookieParser = require("cookie-parser");
 const { env } = require("./config/env");
 const authRoutes = require("./routes/auth.routes");
 const turfRoutes = require("./routes/turfs.routes");
+const { router: bookingRoutes } = require("./routes/bookings.routes");
+const paymentRoutes = require("./routes/payments.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -51,6 +53,8 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/turfs", turfRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/payments", paymentRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
