@@ -6,6 +6,8 @@ const authRoutes = require("./routes/auth.routes");
 const turfRoutes = require("./routes/turfs.routes");
 const { router: bookingRoutes } = require("./routes/bookings.routes");
 const paymentRoutes = require("./routes/payments.routes");
+const dashboardRoutes = require("./routes/dashboard.routes");
+const adminRoutes = require("./routes/admin.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -55,6 +57,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/turfs", turfRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
