@@ -1,5 +1,8 @@
 const { z } = require("zod");
 
+const SLOT_REGEX = /^\d{2}:\d{2}-\d{2}:\d{2}$/;
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
 const registerSchema = z.object({
   name: z
     .string()
@@ -30,6 +33,85 @@ const googleLoginSchema = z.object({
   credential: z.string().min(10, "Missing Google credential token"),
 });
 
+const createTurfSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(3, "Turf name must be at least 3 characters")
+    .max(100, "Turf name must be under 100 characters"),
+  sport: z.enum(["Football", "Cricket", "Badminton", "Tennis"]),
+  format: z
+    .string()
+    .trim()
+    .min(2, "Format is required (e.g. 7v7 Turf)")
+    .max(50, "Format must be under 50 characters"),
+  city: z
+    .string()
+    .trim()
+    .min(2, "City is required")
+    .max(50, "City must be under 50 characters"),
+  area: z
+    .string()
+    .trim()
+    .min(2, "Area is required")
+    .max(80, "Area must be under 80 characters"),
+  address: z
+    .string()
+    .trim()
+    .min(5, "Address must be at least 5 characters")
+    .max(200, "Address must be under 200 characters"),
+  pricePerHour: z.coerce
+    .number()
+    .finite()
+    .min(200, "Hourly price must be at least 200 BDT")
+    .max(50000, "Hourly price cannot exceed 50,000 BDT"),
+  surface: z.string().trim().max(100).optional().default("Synthetic turf"),
+  lighting: z.string().trim().max(100).optional().default("LED floodlights"),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .default("")
+    .refine(
+      (val) => !val || val.startsWith("/") || val.startsWith("https://") || val.startsWith("http://"),
+      "Image URL must be a valid relative path or http(s) URL"
+    ),
+  amenities: z
+    .array(z.string().trim().min(1).max(40))
+    .max(12)
+    .optional()
+    .default(["Floodlights", "Drinking water"]),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Description must be at least 10 characters")
+    .max(800, "Description must be under 800 characters"),
+  slots: z
+    .array(z.string().trim().regex(SLOT_REGEX, "Slots must use HH:MM-HH:MM format"))
+    .min(1, "Add at least one bookable slot")
+    .max(24)
+    .optional()
+    .default([
+      "06:00-07:00",
+      "07:00-08:00",
+      "15:00-16:00",
+      "16:00-17:00",
+      "17:00-18:00",
+      "18:00-19:00",
+      "19:00-20:00",
+      "20:00-21:00",
+      "21:00-22:00",
+    ]),
+  isActive: z.boolean().optional().default(true),
+});
+
+const updateTurfSchema = createTurfSchema.partial();
+
+const dateParamSchema = z
+  .string()
+  .regex(DATE_REGEX, "Date must be in YYYY-MM-DD format");
+
 function parseOrThrow(schema, payload) {
   const result = schema.safeParse(payload);
   if (!result.success) {
@@ -50,5 +132,8 @@ module.exports = {
   registerSchema,
   loginSchema,
   googleLoginSchema,
+  createTurfSchema,
+  updateTurfSchema,
+  dateParamSchema,
   parseOrThrow,
 };

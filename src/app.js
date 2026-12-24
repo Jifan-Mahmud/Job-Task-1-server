@@ -3,6 +3,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const { env } = require("./config/env");
 const authRoutes = require("./routes/auth.routes");
+const turfRoutes = require("./routes/turfs.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -49,6 +50,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/turfs", turfRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
