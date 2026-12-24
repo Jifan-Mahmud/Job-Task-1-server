@@ -6,8 +6,8 @@ Express 5 + MongoDB + `jose-cjs` JWT + Stripe Checkout backend for **Fieldbook**
 
 - **Server Repo**: https://github.com/Jifan-Mahmud/Job-Task-1-server
 - **Client Repo**: https://github.com/Jifan-Mahmud/Job-Task-1-client
-- **Live Server URL**: `<add-render-or-railway-url-after-deploy>`
-- **Live Client URL**: `<add-vercel-url-after-deploy>`
+- **Live Server URL**: https://fieldbook-server.vercel.app
+- **Live Client URL**: https://fieldbook-client.vercel.app
 
 ## Problem Statement
 
