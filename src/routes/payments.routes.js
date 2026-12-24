@@ -58,7 +58,6 @@ router.post("/create-checkout-session", verifyJWT, async (req, res, next) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
       customer_email: req.user.email,
       line_items: [
         {
